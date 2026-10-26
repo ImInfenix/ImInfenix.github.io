@@ -1,6 +1,7 @@
 order: 10
 organizations:
   - logo: images/logos/eugen-systems.png
+    href: https://eugensystems.com/
     entries:
       - experience/eugen-systems
     technologies:
@@ -8,6 +9,7 @@ organizations:
       - Python
     id: eugen-systems-1
   - logo: https://www.abrakam.com/img/abrakam-logo-icon.svg
+    href: https://www.abrakam.com/
     entries:
       - experience/abrakam-stellaris
       - experience/abrakam-astral-planes
@@ -20,6 +22,7 @@ organizations:
       - Python
     id: abrakam-entertainment-2
   - logo: https://www.geves.fr/wp-content/uploads/LOGO.png
+    href: https://www.geves.fr/
     entries:
       - experience/geves
     technologies:

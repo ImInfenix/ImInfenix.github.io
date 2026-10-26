@@ -32,7 +32,13 @@ const localizedOrganizations = await Promise.all(timeline.data.organizations.map
       <li class:list={['timeline-card', { 'portfolio-index-target': isProfessionalExperience }]} id={`${timeline.id}-${organization.id}`} tabindex={isProfessionalExperience ? -1 : undefined}>
         <div class="timeline-content">
           {isProfessionalExperience && <h3 class="organization-name">{translation.organizations[organization.id]}</h3>}
-          {organization.logo && <img class="organization-logo" src={assetUrl(organization.logo)} alt={isProfessionalExperience ? '' : translation.organizations[organization.id]} loading="lazy" />}
+          {organization.logo && (organization.href ? (
+            <a class="organization-logo organization-link" href={organization.href} target="_blank" rel="noopener noreferrer" aria-label={translation.organizations[organization.id]}>
+              <img src={assetUrl(organization.logo)} alt="" loading="lazy" />
+            </a>
+          ) : (
+            <img class="organization-logo" src={assetUrl(organization.logo)} alt={isProfessionalExperience ? '' : translation.organizations[organization.id]} loading="lazy" />
+          ))}
           {organization.entries.map(({ translation: entryTranslation, Content }) => (
             <div class="timeline-entry">
               {isProfessionalExperience ? <h4>{entryTranslation.period}</h4> : <h3>{entryTranslation.period}</h3>}

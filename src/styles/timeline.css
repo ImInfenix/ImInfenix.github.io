@@ -140,6 +140,17 @@
   background: var(--background-start);
 }
 
+.organization-link {
+  width: fit-content;
+}
+
+.organization-link img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+}
+
 .organization-name {
   margin: 0 0 1.2rem;
   color: var(--text-primary);

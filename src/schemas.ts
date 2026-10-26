@@ -55,6 +55,7 @@ export const timelineSchema = z.object({
   organizations: z.array(z.object({
     id: key,
     logo: z.union([httpUrl, publicPath]).optional(),
+    href: httpUrl.optional(),
     entries: z.array(reference('timelineEntries')).min(1),
     technologies: z.array(text).min(1).optional(),
   }).strict()).min(1),
