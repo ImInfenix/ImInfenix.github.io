@@ -22,6 +22,7 @@ html {
   min-height: 100%;
   background: var(--background-start);
   scroll-behavior: smooth;
+  touch-action: pan-y;
 }
 
 body {
@@ -30,6 +31,7 @@ body {
   min-height: 100vh;
   margin: 0;
   color: var(--text-primary);
+  touch-action: pan-y;
   background:
     radial-gradient(circle at 88% 10%, rgba(191, 100, 56, .17), transparent 34rem),
     radial-gradient(circle at 5% 58%, rgba(121, 75, 61, .14), transparent 36rem),
