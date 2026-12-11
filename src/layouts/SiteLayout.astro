@@ -24,6 +24,7 @@ const websiteStructuredData = { '@context': 'https://schema.org/', '@type': 'Web
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="view-transition" content="same-origin" />
     <title>{documentTitle}</title>
     <meta name="description" content={localizedSite.descriptions[page]} />
     <link rel="canonical" href={canonicalUrl} />
@@ -70,8 +71,15 @@ const websiteStructuredData = { '@context': 'https://schema.org/', '@type': 'Web
         if (next < 0 || next >= order.length) return;
         const prefix = base.replace(/\/$/, '');
         const path = `${prefix}/${language === 'fr' ? 'fr/' : ''}${order[next]}.html`;
+        try { sessionStorage.setItem('view-transition-dir', next > index ? 'next' : 'prev'); } catch {}
         window.location.assign(path);
       });
+
+      try {
+        const dir = sessionStorage.getItem('view-transition-dir');
+        if (dir === 'next' || dir === 'prev') document.documentElement.dataset.viewTransitionDir = dir;
+        sessionStorage.removeItem('view-transition-dir');
+      } catch {}
     </script>
   </body>
 </html>

@@ -369,3 +369,43 @@ h1 {
     animation-duration: .01ms !important;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: .25s;
+    animation-timing-function: ease-in-out;
+  }
+
+  html[data-view-transition-dir='next'] ::view-transition-old(root) {
+    animation-name: view-transition-out-left;
+  }
+
+  html[data-view-transition-dir='next'] ::view-transition-new(root) {
+    animation-name: view-transition-in-right;
+  }
+
+  html[data-view-transition-dir='prev'] ::view-transition-old(root) {
+    animation-name: view-transition-out-right;
+  }
+
+  html[data-view-transition-dir='prev'] ::view-transition-new(root) {
+    animation-name: view-transition-in-left;
+  }
+
+  @keyframes view-transition-out-left {
+    to { transform: translateX(-100%); }
+  }
+
+  @keyframes view-transition-in-right {
+    from { transform: translateX(100%); }
+  }
+
+  @keyframes view-transition-out-right {
+    to { transform: translateX(100%); }
+  }
+
+  @keyframes view-transition-in-left {
+    from { transform: translateX(-100%); }
+  }
+}
