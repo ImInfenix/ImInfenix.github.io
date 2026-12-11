@@ -131,8 +131,7 @@
 
 .organization-logo {
   display: block;
-  width: auto;
-  height: auto;
+  width: fit-content;
   max-width: 45%;
   padding: .5rem;
   margin-bottom: 1.2rem;
@@ -140,14 +139,15 @@
   background: var(--background-start);
 }
 
-.organization-link {
-  width: fit-content;
+.organization-link img,
+img.organization-logo {
+  display: block;
+  width: auto;
+  height: 4rem;
+  object-fit: contain;
 }
 
 .organization-link img {
-  display: block;
-  width: auto;
-  height: auto;
   max-width: 100%;
 }
 
